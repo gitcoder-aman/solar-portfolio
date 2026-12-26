@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: '/',
   plugins: [react()],
+  base: '/solar-portfolio/',
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 800,
