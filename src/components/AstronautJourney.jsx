@@ -4,8 +4,9 @@ import { useGLTF, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { createGlowSpriteTexture } from '../utils/textures';
 import { spaceAmbience } from '../utils/spaceAudio';
+import { assetUrl } from '../utils/assetUrl';
 
-const MODEL_URL = '/models/astronaut.glb';
+const MODEL_URL = assetUrl('models/astronaut.glb');
 const TRAIL_COUNT = 44;
 
 export const ASTRONAUT_EXPLORER_TARGET = {

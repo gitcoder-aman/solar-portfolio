@@ -6,6 +6,7 @@ import ExploreMenu from '../ExploreMenu';
 import TypewriterText from './TypewriterText';
 import PageBackdropEffects from './PageBackdropEffects';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { assetUrl } from '../../utils/assetUrl';
 
 /**
  * Shared full-screen layout shell for every planet-themed portfolio page.
@@ -75,7 +76,7 @@ export default function PageShell({
             <div
               className="h-full w-full rounded-full bg-cover bg-center opacity-80"
               style={{
-                backgroundImage: `url(${textureUrl})`,
+                backgroundImage: `url(${assetUrl(textureUrl)})`,
                 boxShadow: `inset -60px -40px 120px rgba(2,4,10,0.92), inset 20px 15px 60px ${accent}55, 0 0 120px ${accent}33`,
                 filter: 'saturate(1.08)',
               }}

@@ -6,8 +6,9 @@ import { ArrowRight, Compass, User, X } from 'lucide-react';
 import { ABOUT_DATA } from '../data/portfolioData';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { spaceAmbience } from '../utils/spaceAudio';
+import { assetUrl } from '../utils/assetUrl';
 
-const MODEL_URL = '/models/astronaut.glb';
+const MODEL_URL = assetUrl('models/astronaut.glb');
 
 class AstronautErrorBoundary extends Component {
   constructor(props) {

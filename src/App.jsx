@@ -21,7 +21,12 @@ const AstronautAvatar = lazy(() => import('./components/AstronautAvatar'));
 function isUnknownRoute() {
   if (typeof window === 'undefined') return false;
   const p = window.location.pathname || '/';
-  return p !== '/' && p !== '/index.html';
+  const rawBase = import.meta.env.BASE_URL || '/';
+  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+  const trimmedBase = base.replace(/\/+$/, '');
+  const validPaths = new Set(['/', '/index.html', base, `${base}index.html`]);
+  if (trimmedBase) validPaths.add(trimmedBase);
+  return !validPaths.has(p);
 }
 import FullScreenRouter from './components/fullscreen/FullScreenRouter';
 import { useReducedMotion } from './hooks/useReducedMotion';
@@ -286,7 +291,7 @@ export default function App() {
     return (
       <NotFoundPage
         onReturnHome={() => {
-          window.history.replaceState({}, '', '/');
+          window.history.replaceState({}, '', import.meta.env.BASE_URL || '/');
           setNotFound(false);
         }}
       />

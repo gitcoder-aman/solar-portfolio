@@ -6,14 +6,16 @@
  * - Full control over master mute, volume, ambience, SFX, and spaceship engine hum.
  */
 
+import { assetUrl } from './assetUrl';
+
 const AUDIO_FILES = {
-  ambience: '/audio/deep-space-ambience.wav',
-  engine: '/audio/spaceship-engine.wav',
-  planetSelect: '/audio/planet-select.wav',
-  transition: '/audio/page-transition-whoosh.wav',
-  buttonClick: '/audio/button-click.wav',
-  meteorPass: '/audio/meteor-pass.wav',
-  typingTick: '/audio/typing-tick.wav',
+  ambience: assetUrl('audio/deep-space-ambience.wav'),
+  engine: assetUrl('audio/spaceship-engine.wav'),
+  planetSelect: assetUrl('audio/planet-select.wav'),
+  transition: assetUrl('audio/page-transition-whoosh.wav'),
+  buttonClick: assetUrl('audio/button-click.wav'),
+  meteorPass: assetUrl('audio/meteor-pass.wav'),
+  typingTick: assetUrl('audio/typing-tick.wav'),
 };
 
 const COOLDOWNS_MS = {

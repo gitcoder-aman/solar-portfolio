@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Compass } from 'lucide-react';
 import PageShell from '../components/fullscreen/PageShell';
 import { PORTFOLIO_NAV_ORDER, SECTION_META } from '../data/portfolioData';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function WorldOverviewPage({
   planet,
@@ -44,7 +45,7 @@ export default function WorldOverviewPage({
                 transition={{ duration: 100, repeat: Infinity, ease: 'linear' }}
                 className="relative h-full w-full rounded-full bg-cover bg-center"
                 style={{
-                  backgroundImage: `url(${textureUrl})`,
+                  backgroundImage: `url(${assetUrl(textureUrl)})`,
                   boxShadow: `inset -32px -20px 60px rgba(2,6,23,0.9), 0 0 42px ${accent}44`,
                 }}
               />

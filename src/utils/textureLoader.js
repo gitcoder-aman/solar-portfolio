@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { assetUrl } from './assetUrl';
 
 const loader = new THREE.TextureLoader();
 const textureCache = new Map();
@@ -40,7 +41,8 @@ export function loadTextureCached(
     return Promise.resolve(null);
   }
 
-  const cacheKey = `${url}|${isColor ? 'srgb' : 'lin'}|${wrapS}|${wrapT}`;
+  const resolvedUrl = assetUrl(url);
+  const cacheKey = `${resolvedUrl}|${isColor ? 'srgb' : 'lin'}|${wrapS}|${wrapT}`;
   if (textureCache.has(cacheKey)) {
     return textureCache.get(cacheKey);
   }
@@ -50,7 +52,7 @@ export function loadTextureCached(
 
   const promise = new Promise((resolve) => {
     loader.load(
-      url,
+      resolvedUrl,
       (texture) => {
         texture.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
         texture.wrapS = wrapS;
