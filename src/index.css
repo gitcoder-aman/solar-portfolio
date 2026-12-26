@@ -1,0 +1,276 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  background-color: #02040a;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+.portfolio-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+.portfolio-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.portfolio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.portfolio-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+.portfolio-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(251, 191, 36, 0.55);
+}
+
+@keyframes panelContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-in {
+  animation: panelContentIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 0.72s steps(1, end) infinite;
+}
+
+/* Consistent accessible keyboard focus indicator */
+:where(button, a, [role='button'], [role='menuitem']):focus-visible {
+  outline: 2px solid rgba(252, 211, 77, 0.8);
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Premium Custom Space Cursor (fine-pointer desktop only, non-reduced-motion) */
+/* -------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active *,
+  html.custom-cursor-active *::before,
+  html.custom-cursor-active *::after {
+    cursor: none !important;
+  }
+}
+
+.space-cursor-root {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  transition: opacity 0.2s ease-out;
+}
+
+.space-cursor-star {
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow:
+    0 0 8px 2px rgba(255, 252, 235, 0.95),
+    0 0 18px 5px rgba(251, 191, 36, 0.55);
+  transition:
+    width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.space-cursor-orbit {
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 1px solid rgba(253, 224, 71, 0.42);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.16);
+  transition:
+    width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+  will-change: transform;
+}
+
+.space-cursor-orbit-dot {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 9999px;
+  background: #fde68a;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.95);
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.space-cursor-brackets {
+  position: absolute;
+  inset: -4px;
+  border-radius: 6px;
+  opacity: 0;
+  border: 1.5px solid rgba(251, 146, 60, 0.78);
+  mask-image:
+    linear-gradient(#000 0 0) 0 0 / 10px 10px no-repeat,
+    linear-gradient(#000 0 0) 100% 0 / 10px 10px no-repeat,
+    linear-gradient(#000 0 0) 0 100% / 10px 10px no-repeat,
+    linear-gradient(#000 0 0) 100% 100% / 10px 10px no-repeat;
+  -webkit-mask-image:
+    linear-gradient(#000 0 0) 0 0 / 10px 10px no-repeat,
+    linear-gradient(#000 0 0) 100% 0 / 10px 10px no-repeat,
+    linear-gradient(#000 0 0) 0 100% / 10px 10px no-repeat,
+    linear-gradient(#000 0 0) 100% 100% / 10px 10px no-repeat;
+  transition: opacity 0.2s ease;
+}
+
+.space-cursor-trail,
+.space-cursor-burst {
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  opacity: 0;
+  box-shadow: 0 0 6px rgba(253, 224, 71, 0.75);
+  will-change: transform, opacity;
+}
+
+.space-cursor-burst {
+  background: #fef3c7;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.9);
+}
+
+.space-cursor-ripple {
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  opacity: 0;
+  border: 1.5px solid rgba(253, 224, 71, 0.85);
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.45);
+  will-change: transform, opacity;
+}
+
+/* Interactive state: Planet hover (expands into glowing orbital ring) */
+.space-cursor-root[data-mode='planet'] .space-cursor-orbit {
+  width: 50px;
+  height: 50px;
+  border-color: rgba(252, 211, 77, 0.85);
+  background: rgba(251, 191, 36, 0.06);
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.35);
+}
+
+/* Interactive state: Button hover (subtle golden highlight) */
+.space-cursor-root[data-mode='button'] .space-cursor-orbit {
+  width: 38px;
+  height: 38px;
+  border-color: rgba(251, 191, 36, 0.75);
+  background: rgba(251, 191, 36, 0.08);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
+}
+
+/* Interactive state: Link hover (crisp clickable diamond indicator) */
+.space-cursor-root[data-mode='link'] .space-cursor-star {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #fde68a;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+}
+
+.space-cursor-root[data-mode='link'] .space-cursor-orbit {
+  width: 34px;
+  height: 34px;
+  border-color: rgba(125, 211, 252, 0.72);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+}
+
+.space-cursor-root[data-mode='link'] .space-cursor-orbit-dot {
+  background: #7dd3fc;
+}
+
+/* Interactive state: Project card hover (small animated targeting reticle) */
+.space-cursor-root[data-mode='project'] .space-cursor-orbit {
+  width: 38px;
+  height: 38px;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.space-cursor-root[data-mode='project'] .space-cursor-brackets {
+  opacity: 1;
+}
+
+.space-cursor-root[data-mode='project'] .space-cursor-orbit-dot {
+  opacity: 0;
+}
+
+/* Subtle press compression */
+.space-cursor-root[data-pressed='true'] .space-cursor-star {
+  width: 4px;
+  height: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel-in,
+  .animate-spin,
+  .animate-pulse,
+  .animate-cursor-blink {
+    animation: none !important;
+  }
+}
